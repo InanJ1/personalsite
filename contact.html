@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | Inan Jaggi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+      <div class="container header-content">
+        <div class="branding">
+          <h1>Inan Jaggi</h1>
+          <p class="tagline">Supply Chain &amp; AI-Driven Innovation</p>
+        </div>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="contact-intro" aria-labelledby="contact-title">
+        <div class="container">
+          <h2 id="contact-title">Let’s Connect</h2>
+          <p>
+            I’m open to collaborations and roles involving automation, data analytics, and AI-driven
+            supply chain optimization.
+          </p>
+          <ul class="contact-links">
+            <li><a href="mailto:inanjaggi@gmail.com">Email</a></li>
+            <li><a href="https://linkedin.com/in/inanjaggi" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/InanJ1" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact-form" aria-labelledby="form-title">
+        <div class="container">
+          <h2 id="form-title">Send a Message</h2>
+          <form id="contactForm" action="#" method="post" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="firstName">First Name</label>
+                <input
+                  id="firstName"
+                  name="firstName"
+                  type="text"
+                  required
+                  autocomplete="given-name"
+                />
+              </div>
+              <div class="form-field">
+                <label for="lastName">Last Name</label>
+                <input
+                  id="lastName"
+                  name="lastName"
+                  type="text"
+                  required
+                  autocomplete="family-name"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                inputmode="email"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minlength="8"
+                  pattern="(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}"
+                  title="At least 8 characters with letters and numbers"
+                  autocomplete="new-password"
+                  aria-describedby="passwordHelp"
+                />
+                <small id="passwordHelp">Use at least 8 characters with letters and numbers.</small>
+              </div>
+              <div class="form-field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  required
+                  minlength="8"
+                  pattern="(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}"
+                  title="Must match the password and meet complexity requirements"
+                  autocomplete="new-password"
+                  aria-describedby="confirmError"
+                />
+                <div id="confirmError" class="error" role="alert" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button primary">Submit</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Inan Jaggi</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const form = document.getElementById('contactForm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const confirmError = document.getElementById('confirmError');
+
+        function validatePasswordsMatch() {
+          if (confirmPassword.value && password.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity('Passwords do not match');
+            confirmError.textContent = 'Passwords do not match.';
+          } else {
+            confirmPassword.setCustomValidity('');
+            confirmError.textContent = '';
+          }
+        }
+
+        password.addEventListener('input', validatePasswordsMatch);
+        confirmPassword.addEventListener('input', validatePasswordsMatch);
+
+        form.addEventListener('submit', function (e) {
+          // Use built-in validation first
+          validatePasswordsMatch();
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            form.reportValidity();
+            return;
+          }
+
+          e.preventDefault();
+          window.location.href = 'thankyou.html';
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+
